@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מה יש ב-Mathlib בשביל מהנדסי מכונות</title><meta name="description" content="מיפוי של אנליזה מרוכבת, משוואות דיפרנציאליות ובקרה, ועשרה רעיונות לפרויקט."><link rel="canonical" href="https://yonatancohennn-tech.github.io/articles/lean-engineering.html">
+<meta property="og:title" content="מה יש ב-Mathlib בשביל מהנדסי מכונות"><meta property="og:description" content="מיפוי של אנליזה מרוכבת, משוואות דיפרנציאליות ובקרה, ועשרה רעיונות לפרויקט."><meta property="og:type" content="website"><meta property="og:url" content="https://yonatancohennn-tech.github.io/articles/lean-engineering.html"><meta property="og:image" content="https://yonatancohennn-tech.github.io/assets/linkage.jpg">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css"></head><body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top"><div class="in"><a class="name" href="../index.html">יונתן כהן</a><nav><a href="../index.html#sims">סימולטורים</a><a href="../index.html#games">משחקים</a><a href="../index.html#articles">מאמרים</a><a href="../about.html">אודות</a></nav></div></header>
+<main id="main"><article class="band"><div class="art"><h1>מה יש ב-Mathlib בשביל מהנדסי מכונות</h1><p class="by">יונתן כהן, 29.12.2026. העובדות הרשמיות נבדקו מול המקורות באותו יום.</p><p>Lean 4 הוא שפה שבה המחשב בודק הוכחות מתמטיות, ו-Mathlib היא ספריית המתמטיקה שלה. חיפשתי בה את הנושאים שסטודנט להנדסת מכונות פוגש, <a href="https://github.com/leanprover-community/mathlib4/tree/ef9e31169a">בגרסה <code>ef9e31169a</code> מ-29.12.2026</a>.</p>
+<div class="key"><p><strong>בקצרה:</strong> האנליזה המרוכבת ומשוואות דיפרנציאליות מכוסות היטב ברמת היסודות. בבקרה ובמכניקה כמעט אין שכבה הנדסית, ולכן יש שם מקום לפרויקטים.</p></div>
+<h2>מה כבר קיים</h2><div class="wrap"><table><thead><tr><th>נושא</th><th>מה יש</th></tr></thead><tbody>
+<tr><td>אינטגרלים מרוכבים</td><td>משפט קושי-גורסה למלבנים ונוסחת האינטגרל של קושי למעגלים<br><a href="https://github.com/leanprover-community/mathlib4/blob/ef9e31169a/Mathlib/Analysis/Complex/CauchyIntegral.lean"><code>CauchyIntegral</code></a></td></tr>
+<tr><td>קדומות</td><td>משפט מוררה בעיגול. ההרחבה לתחום פשוט קשר מסומנת כמשימה פתוחה<br><a href="https://github.com/leanprover-community/mathlib4/blob/ef9e31169a/Mathlib/Analysis/Complex/HasPrimitives.lean"><code>HasPrimitives</code></a></td></tr>
+<tr><td>העתקות קונפורמיות</td><td>הקשר לפונקציות הולומורפיות, כולל קושי-רימן<br><a href="https://github.com/leanprover-community/mathlib4/blob/ef9e31169a/Mathlib/Analysis/Complex/Conformal.lean"><code>Conformal</code></a></td></tr>
+<tr><td>משוואות דיפרנציאליות</td><td>פיקארד-לינדלוף: קיום ויחידות של פתרון<br><a href="https://github.com/leanprover-community/mathlib4/blob/ef9e31169a/Mathlib/Analysis/ODE/ExistUnique.lean"><code>ExistUnique</code></a></td></tr>
+<tr><td>אקספוננט של מטריצה</td><td>חוקי חישוב בסיסיים. הנוסחה <bdi>det(exp A) = exp(tr A)</bdi> מסומנת כמשימה פתוחה<br><a href="https://github.com/leanprover-community/mathlib4/blob/ef9e31169a/Mathlib/Analysis/Normed/Algebra/MatrixExponential.lean"><code>MatrixExponential</code></a></td></tr>
+<tr><td>יציבות</td><td>אינדקס קושי של פונקציה רציונלית, הבסיס לקריטריון ראות'-הורוויץ<br><a href="https://github.com/leanprover-community/mathlib4/blob/ef9e31169a/Mathlib/Analysis/Polynomial/CauchyIndex.lean"><code>CauchyIndex</code></a></td></tr>
+<tr><td>מטריצות בלוקים</td><td>משלים שור, שימושי באי-שוויוני מטריצות בבקרה<br><a href="https://github.com/leanprover-community/mathlib4/blob/ef9e31169a/Mathlib/LinearAlgebra/Matrix/SchurComplement.lean"><code>SchurComplement</code></a></td></tr></tbody></table></div>
+<h2>מה לא מצאתי</h2><p>חיפוש טקסט בכל קובצי הספרייה לא מצא את המונחים האנגליים של הנושאים האלה. ייתכן שמשהו מהם קיים בשם אחר, או בבקשת מיזוג פתוחה.</p><ul><li>משפט השאריות ועקרון הארגומנט</li><li>התמרת לפלס כנושא בפני עצמו</li><li>פונקציות תמסורת, נשלטות ונצפות</li><li>פונקציית ליאפונוב ליציבות. יש אי-שוויון ליאפונוב, אבל זה נושא אחר</li><li>משוואות אוילר-לגראנז' ודינמיקה של גוף קשיח</li></ul>
+<h2>עשרה רעיונות לפרויקט</h2><p>דרגת הקושי היא הערכה שלי. לפני שמתחילים, כדאי לשאול בקהילת Lean אם מישהו כבר עובד על זה.</p>
+<div class="wrap"><table><thead><tr><th>רעיון</th><th>קושי</th><th>צעד ראשון</th></tr></thead><tbody>
+<tr><td>תנועה הרמונית: הפתרון מקיים את המשוואה</td><td>קל</td><td>לגזור סינוס וקוסינוס פעמיים</td></tr>
+<tr><td>מתנד מרוסן בשלושת מקרי הריסון</td><td>קל</td><td>לנסח את המשוואה האופיינית</td></tr>
+<tr><td>תנאי ראות'-הורוויץ למעלה 2</td><td>קל</td><td>לכתוב את סכום השורשים ומכפלתם</td></tr>
+<tr><td>משוואת הסגירה של ארכובה-מחליק</td><td>קל</td><td>להוכיח את נוסחת המיקום מפיתגורס</td></tr>
+<tr><td>תנאי ראות'-הורוויץ למעלה 3</td><td>בינוני</td><td>להפריד בין שורש ממשי לזוג צמוד</td></tr>
+<tr><td>תנאי גרשוף לארבע-מוטות</td><td>בינוני</td><td>לתרגם "סיבוב מלא" לאי-שוויוני משולש</td></tr>
+<tr><td>הפתרון של <bdi>x′ = Ax</bdi> עם אקספוננט של מטריצה</td><td>בינוני</td><td>להתחיל ממטריצה אלכסונית</td></tr>
+<tr><td>מעגל מור: מאמצים ראשיים כערכים עצמיים</td><td>בינוני</td><td>לחשב פולינום אופייני של מטריצה סימטרית 2×2</td></tr>
+<tr><td>התמרת לפלס של אקספוננט ושל נגזרת</td><td>קשה</td><td>להגדיר אותה כאינטגרל על חצי ישר</td></tr>
+<tr><td>יציבות לפי ליאפונוב למערכת ליניארית</td><td>קשה</td><td>להוכיח שהאנרגיה יורדת לאורך פתרון</td></tr></tbody></table></div>
+<h2>איפה לפרסם</h2><p>תוצאה מתמטית כללית מתאימה ל-Mathlib. ניסוח פיזיקלי יתאים יותר ל-<a href="https://github.com/leanprover-community/physlib">Physlib</a>, ספריית הפיזיקה ב-Lean, או למאגר משלכם.</p></div></article></main>
+<footer class="band"><div class="in"><a href="../about.html">אודות</a><a href="../en.html" lang="en">English</a><a href="../privacy.html">פרטיות</a><a href="https://github.com/yonatancohennn-tech">GitHub</a><p>© 2026 יונתן כהן.</p></div></footer>
+<script src="../assets/ads.js"></script></body></html>
