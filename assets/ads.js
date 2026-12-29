@@ -1,8 +1,5 @@
-/* Ads are OFF. To turn them on after AdSense approves the site:
-   1. put your publisher id here, for example 'ca-pub-1234567890123456'
-   2. create /ads.txt with:  google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0
-   3. update privacy.html (its "ads" paragraph). */
-const ADSENSE_CLIENT = '';
+/* Google AdSense for this site. Set ADSENSE_CLIENT to '' to turn the ads off. */
+const ADSENSE_CLIENT = 'ca-pub-3490142324349944';
 if (ADSENSE_CLIENT) {
   const s = document.createElement('script');
   s.async = true; s.crossOrigin = 'anonymous';
