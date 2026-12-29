@@ -67,6 +67,7 @@ M='https://github.com/leanprover-community/mathlib4/blob/ef9e31169a/Mathlib/'
 def ml(p,t=None): return f'<a href="{M}{p}.lean"><code>{t or p.split("/")[-1]}</code></a>'
 art(2,f'''<p>Lean 4 הוא שפה שבה המחשב בודק הוכחות מתמטיות, ו-Mathlib היא ספריית המתמטיקה שלה. חיפשתי בה את הנושאים שסטודנט להנדסת מכונות פוגש, <a href="https://github.com/leanprover-community/mathlib4/tree/ef9e31169a">בגרסה <code>ef9e31169a</code> מ-29.12.2026</a>.</p>
 <div class="key"><p><strong>בקצרה:</strong> האנליזה המרוכבת ומשוואות דיפרנציאליות מכוסות היטב ברמת היסודות. בבקרה ובמכניקה כמעט אין שכבה הנדסית, ולכן יש שם מקום לפרויקטים.</p></div>
+<figure style="margin:1.6em 0"><video controls playsinline preload="none" poster="../assets/lean-geo-sim.jpg" src="../assets/lean-geo-sim.mp4" width="1280" height="720" style="width:100%;height:auto;border-radius:12px" aria-label="הדמיה של הוכחה בגאומטריה"></video><figcaption>הדמיה של הוכחה שנסגרת, מתוך קטע אווירה לאפליקציה שלי Lean Geo Sim. זה לא צילום מהאפליקציה.</figcaption></figure>
 <h2>מה כבר קיים</h2><div class="wrap"><table><thead><tr><th>נושא</th><th>מה יש</th></tr></thead><tbody>
 <tr><td>אינטגרלים מרוכבים</td><td>משפט קושי-גורסה למלבנים ונוסחת האינטגרל של קושי למעגלים<br>{ml('Analysis/Complex/CauchyIntegral')}</td></tr>
 <tr><td>קדומות</td><td>משפט מוררה בעיגול. ההרחבה לתחום פשוט קשר מסומנת כמשימה פתוחה<br>{ml('Analysis/Complex/HasPrimitives')}</td></tr>
